@@ -9,7 +9,7 @@ import "./Experience.scss";
 const experience = [
   {
     company: "EY",
-    title: "Staff, Data & Analytics",
+    title: "Staff, GEN AI & Data Analytics",
     dates: "Feb 2026 – Present",
     employment: "Full-time",
     location: "Bengaluru, India · Hybrid",
@@ -102,5 +102,5 @@ const Experience = () => (
 export default AppWrap(
   MotionWrap(Experience, "app__experience"),
   "experience",
-  "app__primarybg"
+  "app__primarybg",
 );

@@ -24,7 +24,7 @@ const Header = () => (
       className="app__header-copy"
     >
       <p className="app__header-eyebrow">
-        <span aria-hidden="true" /> Staff, Data &amp; Analytics <b>at EY</b>
+        <span aria-hidden="true" /> Staff, GEN AI Developer <b>at EY</b>
       </p>
 
       <h1 className="app__header-title">
@@ -49,7 +49,6 @@ const Header = () => (
           Connect on LinkedIn <span aria-hidden="true">↗</span>
         </a>
       </div>
-
     </motion.div>
 
     <motion.div
