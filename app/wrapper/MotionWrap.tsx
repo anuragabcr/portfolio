@@ -1,8 +1,7 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { NextComponentType } from "next";
+import { type ComponentType } from "react";
+import { motion } from "motion/react";
 
-const MotionWrap = (Component: NextComponentType, classNames: string) =>
+const MotionWrap = (Component: ComponentType, classNames: string) =>
   function HOC() {
     return (
       <motion.div

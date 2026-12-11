@@ -1,6 +1,5 @@
 "use client";
-import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Image from "next/image";
 
 import AppWrap from "@/app/wrapper/AppWrap";
@@ -10,27 +9,27 @@ import "./About.scss";
 
 const abouts = [
   {
-    title: "Backend Developer",
+    title: "Generative AI & NLP",
     description:
-      "Architecting the Digital Backbone: Crafting robust server-side solutions that power seamless user experiences.",
+      "Building LLM workflows, RAG systems, semantic search, and NLP experiences that make unstructured data useful.",
     imgUrl: images.about01,
   },
   {
-    title: "Frontend Developer",
+    title: "Data Engineering",
     description:
-      "Transforming Ideas into Interactive Realities: Building captivating interfaces with the perfect blend of design and code.",
+      "Creating SQL and PySpark pipelines, shaping product data, and building analytics with BigQuery.",
     imgUrl: images.about02,
   },
   {
-    title: "MERN Stack Developer",
+    title: "Cloud & MLOps",
     description:
-      "From Concept to Deployment: Leveraging the MERN stack to create dynamic web applications that leave a lasting impact",
+      "Working across Databricks, GCP, Azure, and AWS with CI/CD to move data and AI workflows into production.",
     imgUrl: images.about03,
   },
   {
-    title: "Python Developer",
+    title: "Full-Stack Engineering",
     description:
-      "Unlocking the Power of Python: Unleashing the potential of this versatile language to create efficient, scalable, and elegant solutions",
+      "Building Python APIs and React applications, with a full-stack foundation across product teams.",
     imgUrl: images.about04,
   },
 ];
@@ -39,9 +38,15 @@ const About = () => {
   return (
     <>
       <h2 className="head-text">
-        I Know that <span>Good Website</span> <br />
-        means <span>Good Business</span>
+        From complex data to <span>useful AI products</span>
       </h2>
+
+      <p className="app__about-intro p-text">
+        I’m a GenAI and data professional with 3+ years across machine learning,
+        analytics, and software engineering. I build LLM-powered tools,
+        multi-agent systems, RAG pipelines, and production-ready data workflows
+        for enterprise teams.
+      </p>
 
       <div className="app__profiles">
         {abouts.map((about, index) => (

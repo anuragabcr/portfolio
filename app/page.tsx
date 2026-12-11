@@ -1,17 +1,11 @@
-import { Metadata } from "next";
-
 import Header from "./container/Header/Header";
 import Footer from "./container/Footer/Footer";
 import Skills from "./container/Skills/Skills";
 import Work from "./container/Work/Work";
 import About from "./container/About/About";
+import Experience from "./container/Experience/Experience";
 import Navbar from "./components/Navbar/Navbar";
 import Certificate from "./container/Certificate/Certificate";
-
-export const metadata: Metadata = {
-  title: "Anurag Portfolio",
-  description: "My name is Anurag Kumar. And this is my portfolio",
-};
 
 export default function Home() {
   return (
@@ -19,6 +13,7 @@ export default function Home() {
       <Navbar />
       <Header />
       <About />
+      <Experience />
       <Work />
       <Certificate />
       <Skills />

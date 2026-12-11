@@ -1,19 +1,25 @@
-import React from "react";
-
-const navList = ["home", "about", "work", "certificate", "skills", "contact"];
+const navList = [
+  "home",
+  "about",
+  "experience",
+  "work",
+  "recognition",
+  "skills",
+  "contact",
+];
 
 const NavigationDots = ({ active }: { active: string }) => {
   return (
-    <div className="app__navigation">
+    <nav className="app__navigation" aria-label="Section navigation">
       {navList.map((item, index) => (
         <a
           href={`#${item}`}
           key={item + index}
-          className="app__navigation-dot"
-          style={active === item ? { backgroundColor: "#313BAC" } : {}}
+          className={`app__navigation-dot${active === item ? " is-active" : ""}`}
+          aria-label={`Go to ${item}`}
         />
       ))}
-    </div>
+    </nav>
   );
 };
 

@@ -1,9 +1,8 @@
 "use client";
-import React, { useState } from "react";
-import Image from "next/image";
+import { type ChangeEvent, type FormEvent, useState } from "react";
 import axios from "axios";
+import { FiArrowUpRight, FiMail } from "react-icons/fi";
 
-import { images } from "@/app/constants";
 import AppWrap from "@/app/wrapper/AppWrap";
 import MotionWrap from "@/app/wrapper/MotionWrap";
 import "./Footer.scss";
@@ -13,99 +12,135 @@ const Footer = () => {
     name: "",
     email: "",
     message: "",
+    website: "",
   });
-  const [isFormSubmitted, setIsFormSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [formStatus, setFormStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   const { name, email, message } = formData;
 
-  const handleChangeInput = (e: any) => {
+  const handleChangeInput = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
+    setFormStatus("idle");
   };
 
-  const handleSubmit = async () => {
-    setLoading(true);
-
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setFormStatus("sending");
     try {
-      const response = await axios.post("/api/email", {
-        subject: formData.name,
+      await axios.post("/api/email", {
+        name: formData.name,
         email: formData.email,
         message: formData.message,
+        website: formData.website,
       });
-      console.log(response.data);
-      setFormData({ name: "", email: "", message: "" });
-      alert("Email Sent Successfully");
-    } catch (error) {
-      console.error(error);
-      alert("Email Failed");
+      setFormData({ name: "", email: "", message: "", website: "" });
+      setFormStatus("success");
+    } catch {
+      setFormStatus("error");
     }
-    setLoading(false);
   };
   return (
-    <>
-      <h2 className="head-text">Take a coffee & chat with me</h2>
-
-      <div className="app__footer-cards">
-        <div className="app__footer-card ">
-          <Image src={images.email} alt="email" />
-          <a href="mailto:anuragabcr@gmail.com" className="p-text">
-            anuragabcr@gmail.com
-          </a>
-        </div>
-        <div className="app__footer-card">
-          <Image src={images.mobile} alt="phone" />
-          <a href="tel:+917970940623" className="p-text">
-            7970940623
-          </a>
-        </div>
+    <div className="app__footer-layout">
+      <div className="app__footer-copy">
+        <p className="app__footer-kicker">Get in touch</p>
+        <h2 className="app__footer-title">Let&apos;s build something useful.</h2>
+        <p className="app__footer-intro p-text">
+          Have an idea or a challenge in enterprise AI, analytics, or data
+          platforms? I&apos;d be glad to hear from you.
+        </p>
+        <a href="mailto:anuragabcr@gmail.com" className="app__footer-email">
+          <span className="app__footer-email-icon" aria-hidden="true">
+            <FiMail />
+          </span>
+          <span className="app__footer-email-copy">
+            <span>Email me</span>
+            <strong>anuragabcr@gmail.com</strong>
+          </span>
+          <FiArrowUpRight className="app__footer-email-arrow" aria-hidden="true" />
+        </a>
       </div>
-      {!isFormSubmitted ? (
-        <div className="app__footer-form app__flex">
-          <div className="app__flex">
+
+      <form
+        className="app__footer-form"
+        onSubmit={handleSubmit}
+        aria-busy={formStatus === "sending"}
+      >
+        <div className="app__footer-form-heading">
+          <h3>Send a message</h3>
+          <p>Share a few details and I&apos;ll get back to you.</p>
+        </div>
+        <div className="app__footer-honeypot" aria-hidden="true">
+          <label htmlFor="contact-website">Leave this field empty</label>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            autoComplete="off"
+            tabIndex={-1}
+            value={formData.website}
+            onChange={handleChangeInput}
+          />
+        </div>
+        <div className="app__footer-form-row">
+          <div className="app__footer-field">
+            <label htmlFor="contact-name">Your name</label>
             <input
+              id="contact-name"
               className="p-text"
               type="text"
-              placeholder="Your Name"
               name="name"
+              autoComplete="name"
+              maxLength={120}
+              required
               value={name}
               onChange={handleChangeInput}
             />
           </div>
-          <div className="app__flex">
+          <div className="app__footer-field">
+            <label htmlFor="contact-email">Your email</label>
             <input
+              id="contact-email"
               className="p-text"
               type="email"
-              placeholder="Your Email"
               name="email"
+              autoComplete="email"
+              maxLength={254}
+              required
               value={email}
               onChange={handleChangeInput}
             />
           </div>
-          <div>
-            <textarea
-              className="p-text"
-              placeholder="Your Message"
-              value={message}
-              name="message"
-              onChange={handleChangeInput}
-            />
-          </div>
-          <button
-            type="button"
+        </div>
+        <div className="app__footer-field">
+          <label htmlFor="contact-message">Your message</label>
+          <textarea
+            id="contact-message"
             className="p-text"
-            onClick={handleSubmit}
-            disabled={loading}
-          >
-            {!loading ? "Send Message" : "Sending..."}
-          </button>
+            name="message"
+            maxLength={4000}
+            required
+            value={message}
+            onChange={handleChangeInput}
+          />
         </div>
-      ) : (
-        <div>
-          <h3 className="head-text">Thank you for getting in touch!</h3>
-        </div>
-      )}
-    </>
+        <button type="submit" disabled={formStatus === "sending"}>
+          {formStatus === "sending" ? "Sending…" : "Send message"}
+        </button>
+        {formStatus === "success" && (
+          <p className="app__footer-status" role="status">
+            Thanks for reaching out. Your message has been sent.
+          </p>
+        )}
+        {formStatus === "error" && (
+          <p className="app__footer-status is-error" role="alert">
+            The message could not be sent. Please email me directly instead.
+          </p>
+        )}
+      </form>
+    </div>
   );
 };
 

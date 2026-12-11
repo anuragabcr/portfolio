@@ -1,196 +1,112 @@
 "use client";
-import React, { useState } from "react";
-import { AiFillEye, AiFillGithub } from "react-icons/ai";
-import { motion } from "framer-motion";
-import Image from "next/image";
+import { motion } from "motion/react";
 
-import { images } from "@/app/constants";
 import AppWrap from "@/app/wrapper/AppWrap";
 import MotionWrap from "@/app/wrapper/MotionWrap";
 import "./Work.scss";
 
-const data = [
+const projects = [
   {
-    name: "Project 8",
-    title: "SmartBuy",
+    title: "PPG Enterprise Multi-Agent AI Platform",
+    category: "Agentic AI platform",
     description:
-      "Our Amazon Price Tracker is a powerful web application designed to help savvy shoppers stay informed about price changes on their favorite Amazon products.",
-    projectLink: "https://smart-buy-alpha.vercel.app/",
-    codeLink: "https://github.com/anuragabcr/smart-buy",
-    imgUrl: images.smartBuy,
-    tags: ["React Js", "Next Js", "Node Js", "MERN Stack", "CRON"],
+      "A production-grade Databricks platform for configuring and operating domain-specific AI agents across enterprise use cases.",
+    highlights: [
+      "Enabled 10+ domain-specific agents with a reusable YAML configuration framework.",
+      "Built 70+ enterprise RAG and ETL pipelines to process large document collections.",
+      "Set up CI/CD with Databricks Asset Bundles and Azure DevOps, and built reusable components for agent integration and deployment.",
+    ],
+    tags: ["Databricks", "Agentic AI", "RAG", "MLOps", "Azure DevOps"],
   },
   {
-    name: "Project 4",
-    title: "ThinkTank",
+    title: "CIMMIE — Change Impact Mapping, Insights & Execution",
+    category: "GenAI + automation",
     description:
-      "The Best AI Tool for Conversation, Code Generation, Image Generation, Music generation and Video Generation.",
-    projectLink: "https://thinktank-ashy.vercel.app/",
-    codeLink: "https://github.com/anuragabcr/thinktank",
-    imgUrl: images.thinktank,
-    tags: ["React Js", "Next Js", "Node Js", "MERN Stack"],
+      "An end-to-end platform that automates enterprise change-impact assessments, from document review and interviews to decision-ready insights.",
+    highlights: [
+      "Built a voice-and-text interview agent with LangGraph, Azure-hosted GPT, and FAISS for adaptive questions and context-aware follow-ups.",
+      "Delivered the production application with React, FastAPI, PostgreSQL, Azure Storage, and vector search.",
+      "Automated context extraction, stakeholder onboarding, interview scheduling, and the generation of insights, transcripts, and heatmaps, with human review.",
+    ],
+    tags: ["LangGraph", "Azure-hosted GPT", "FAISS", "FastAPI", "React"],
   },
   {
-    name: "Project 6",
-    title: "E-Commerce Admin",
+    title: "SAP Query Chatbot",
+    category: "Agentic AI · SAP",
     description:
-      "SAAS application. It is used to provide backend for any e-commerce website meaning you don't have to create a backend for your e-commerce website, you can manage that using this application",
-    projectLink: "https://ecom-administrator.vercel.app/",
-    codeLink: "https://github.com/anuragabcr/ecommerce-admin",
-    imgUrl: images.ecomAdmin,
-    tags: ["React Js", "Next Js", "Node Js", "MERN Stack"],
+      "An SAP-integrated agent for querying application roles and transaction codes, validating access conflicts, and managing requests.",
+    highlights: [
+      "Queried application roles and transaction codes with an SQL agent.",
+      "Validated user roles and segregation-of-duties conflicts; supported access-request workflows.",
+      "Added usage and query-performance analytics to guide improvements.",
+    ],
+    tags: ["SAP", "SQL", "Agentic AI", "LLMs", "Analytics"],
   },
   {
-    name: "Project 7",
-    title: "The Fashion Forward",
+    title: "AI-Powered E-commerce Listing Content",
+    category: "Generative AI + NLP",
     description:
-      "Fashion Forward is a fashion boutique that offers the latest trends in clothing, footwear, and accessories for men, women, and children",
-    projectLink: "https://fashion-forward-rose.vercel.app/",
-    codeLink: "https://github.com/anuragabcr/FashionForward",
-    imgUrl: images.fashionForward,
-    tags: ["React Js", "Next Js", "Node Js", "MERN Stack"],
+      "Automates product-detail extraction and SEO-ready listing copy from images and source data.",
+    highlights: [
+      "Generated SEO-ready descriptions and listing details for e-commerce products.",
+      "Extracted product attributes from images and prefilled listing fields, reducing manual entry.",
+      "Let users review and edit generated content before submission.",
+    ],
+    tags: ["Generative AI", "NLP", "Image recognition", "E-commerce", "SEO"],
   },
   {
-    name: "Project 5",
-    title: "Pulse Fusion",
+    title: "NLP Classification & Summarization",
+    category: "NLP + machine learning",
     description:
-      "At Pulse Fusion Gym, we redefine fitness, blending cutting-edge technology with a passion for health and wellness",
-    projectLink: "https://pulsefusion.vercel.app/",
-    codeLink: "https://github.com/anuragabcr/PulseFusion",
-    imgUrl: images.pulsefusion,
-    tags: ["React Js", "Next Js", "Node Js", "MERN Stack"],
-  },
-  {
-    name: "Project 3",
-    title: "Innovista",
-    description:
-      "Innovista is the World's leading community for Creatives to share, grow and get Hired",
-    projectLink: "https://innovista.vercel.app/",
-    codeLink: "https://github.com/anuragabcr/innovista",
-    imgUrl: images.innovista,
-    tags: ["React Js", "Next Js", "Node Js", "MERN Stack"],
-  },
-  {
-    name: "Project 1",
-    title: "Notepad",
-    description: "Kepps all your notes organized",
-    projectLink: "https://anu-notepad.vercel.app/",
-    codeLink: "https://github.com/anuragabcr/notepad",
-    imgUrl: images.notepad,
-    tags: ["React Js", "Next Js"],
-  },
-  {
-    name: "Project 2",
-    title: "Net Banking",
-    description: "Inspired by ICICI Net Banking",
-    projectLink: "https://6vulzv.csb.app/",
-    codeLink: "https://github.com/anuragabcr/netBanking",
-    imgUrl: images.netBanking,
-    tags: ["React Js"],
+      "Fine-tuned BERT models for domain-specific classification and summarization, with inference deployed on GCP.",
+    highlights: [
+      "Fine-tuned pretrained BERT models for domain-specific text classification.",
+      "Built preprocessing, tokenization, and evaluation workflows in Python.",
+      "Deployed inference on GCP with automated data ingestion and preprocessing.",
+    ],
+    tags: ["BERT", "Transformers", "Python", "NLP", "GCP"],
   },
 ];
 
-const Work = () => {
-  const [works, setWorks] = useState(data);
-  const [filterWork, setFilterWork] = useState(data);
-  const [activeFilter, setActiveFilter] = useState("All");
-  const [animateCard, setAnimateCard] = useState([{ y: 0, opacity: 1 }]);
+const Work = () => (
+  <>
+    <h2 className="head-text">
+      Selected <span>Projects</span>
+    </h2>
+    <p className="app__work-intro p-text">
+      Selected work across enterprise AI, data platforms, and workflow
+      automation.
+    </p>
 
-  const handleWorkFilter = (item: string) => {
-    setActiveFilter(item);
-    setAnimateCard([{ y: 100, opacity: 0 }]);
-
-    setTimeout(() => {
-      setAnimateCard([{ y: 0, opacity: 1 }]);
-
-      if (item === "All") {
-        setFilterWork(works);
-      } else {
-        setFilterWork(works.filter((work) => work.tags.includes(item)));
-      }
-    }, 500);
-  };
-
-  return (
-    <>
-      <h2 className="head-text">
-        My Creative <span>Porjects</span> Section
-      </h2>
-      <h4>You can click on the Image to go to Live website or GitHub Page</h4>
-
-      <div className="app__work-filter">
-        {["Python", "React Js", "MERN Stack", "Next Js", "Node Js", "All"].map(
-          (item, index) => (
-            <div
-              key={index}
-              onClick={() => handleWorkFilter(item)}
-              className={`app__work-filter-item app__flex p-text ${
-                activeFilter === item ? "item-active" : ""
-              }`}
-            >
-              {item}
-            </div>
-          )
-        )}
-      </div>
-
-      <motion.div
-        animate={animateCard[0]}
-        transition={{ duration: 0.5, delayChildren: 0.5 }}
-        className="app__work-portfolio"
-      >
-        {filterWork.map((work, index) => (
-          <div className="app__work-item app__flex" key={index}>
-            <div className="app__work-img app__flex">
-              <Image src={work.imgUrl} alt={work.name} />
-
-              <motion.div
-                whileHover={{ opacity: [0, 1] }}
-                transition={{
-                  duration: 0.25,
-                  ease: "easeInOut",
-                  staggerChildren: 0.5,
-                }}
-                className="app__work-hover app__flex"
-              >
-                <a href={work.projectLink} target="_blank" rel="noreferrer">
-                  <motion.div
-                    whileInView={{ scale: [0, 1] }}
-                    whileHover={{ scale: [1, 0.9] }}
-                    transition={{ duration: 0.25 }}
-                    className="app__flex"
-                  >
-                    <AiFillEye />
-                  </motion.div>
-                </a>
-                <a href={work.codeLink} target="_blank" rel="noreferrer">
-                  <motion.div
-                    whileInView={{ scale: [0, 1] }}
-                    whileHover={{ scale: [1, 0.9] }}
-                    transition={{ duration: 0.25 }}
-                    className="app__flex"
-                  >
-                    <AiFillGithub />
-                  </motion.div>
-                </a>
-              </motion.div>
-            </div>
-
-            <div className="app__work-content app__flex">
-              <h4 className="bold-text">{work.title}</h4>
-              <p className="p-text" style={{ marginTop: 10 }}>
-                {work.description}
-              </p>
-
-              <div className="app__work-tag app__flex">
-                <p className="p-text">{work.tags[0]}</p>
-              </div>
-            </div>
+    <div className="app__work-portfolio">
+      {projects.map((project, index) => (
+        <motion.article
+          className="app__project-card"
+          key={project.title}
+          whileInView={{ opacity: [0, 1], y: [24, 0] }}
+          transition={{ duration: 0.45, delay: index * 0.06 }}
+          viewport={{ once: true, amount: 0.15 }}
+        >
+          <div className="app__project-kicker">
+            <span>0{index + 1}</span>
+            <span>{project.category}</span>
           </div>
-        ))}
-      </motion.div>
-    </>
-  );
-};
+          <h3>{project.title}</h3>
+          <p className="app__project-description">{project.description}</p>
+          <ul className="app__project-highlights">
+            {project.highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
+          <div className="app__project-tags" aria-label="Technologies">
+            {project.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+        </motion.article>
+      ))}
+    </div>
+  </>
+);
 
 export default AppWrap(MotionWrap(Work, "app__works"), "work", "app__whitebg");

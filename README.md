@@ -1,34 +1,42 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Anurag Kumar — Portfolio
 
-## Getting Started
+Next.js portfolio for selected GenAI, data, and software engineering work.
 
-First, run the development server:
+## Run locally
+
+This project targets Node.js 26 LTS. With `nvm` installed, select the project runtime and install the locked dependencies:
 
 ```bash
+nvm install
+nvm use
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contact form setup
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Copy `.env.example` to `.env.local` and configure these values before testing the
+contact form:
 
-## Learn More
+- `GMAIL_USER`: the Gmail account used to send portfolio messages.
+- `GMAIL_APP_PASSWORD`: an app password for that account. Keep it server-side;
+  never use a `NEXT_PUBLIC_` variable for a secret.
+- `PORTFOLIO_CONTACT_EMAIL`: the inbox that should receive messages.
 
-To learn more about Next.js, take a look at the following resources:
+Set the same variables in Vercel's project environment settings for each
+deployment environment. The API validates submissions, uses a hidden honeypot,
+and sends replies to the visitor's address while delivering messages only to
+the configured portfolio inbox.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Validate changes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```bash
+npm run lint
+npm run build
+```
 
-## Deploy on Vercel
+GitHub Actions runs these checks for pushes and pull requests. Dependabot checks npm dependencies monthly and groups compatible minor and patch updates. TypeScript updates above 6.0 are held until the current Next.js lint configuration supports them.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Vercel uses the `26.x` engine setting and rolls out Node.js 26 patch and security updates automatically.

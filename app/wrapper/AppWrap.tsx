@@ -1,11 +1,10 @@
-import React from "react";
-import { NextComponentType } from "next";
+import { type ComponentType } from "react";
 
 import NavigationDots from "../components/NavigationDots";
 import SocialMedia from "../components/SocialMedia";
 
 const AppWrap = (
-  Component: NextComponentType,
+  Component: ComponentType,
   idName: string,
   classNames: string
 ) =>
@@ -16,10 +15,12 @@ const AppWrap = (
         <div className="app__wrapper app__flex">
           <Component />
 
-          <div className="copyright">
-            <p className="p-text">@2023 Anurag</p>
-            <p className="p-text">All rights reserved</p>
-          </div>
+          {idName === "contact" && (
+            <div className="copyright">
+              <p className="p-text">© Anurag Kumar</p>
+              <p className="p-text">All rights reserved</p>
+            </div>
+          )}
         </div>
         <NavigationDots active={idName} />
       </div>

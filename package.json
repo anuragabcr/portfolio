@@ -2,36 +2,31 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@types/node": "20.4.4",
-    "@types/react": "18.2.15",
-    "@types/react-dom": "18.2.7",
-    "@types/react-tooltip": "^4.2.4",
-    "autoprefixer": "10.4.14",
-    "axios": "^1.4.0",
-    "eslint": "8.45.0",
-    "eslint-config-next": "13.4.12",
-    "framer-motion": "^10.13.0",
-    "next": "13.4.12",
-    "node-sass": "^9.0.0",
-    "nodemailer": "^6.9.7",
-    "postcss": "8.4.27",
-    "postcss-nesting": "^12.0.0",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-icons": "^4.10.1",
-    "react-tooltip": "^5.18.1",
-    "sass": "^1.64.1",
-    "tailwindcss": "3.3.3",
-    "typescript": "5.1.6"
+    "axios": "1.22.0",
+    "motion": "15.0.2",
+    "next": "16.5.1",
+    "nodemailer": "10.6.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "5.7.0"
   },
   "devDependencies": {
-    "@types/nodemailer": "^6.4.13"
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.5.1",
+    "sass": "1.109.0",
+    "typescript": "6.0.3"
   }
 }

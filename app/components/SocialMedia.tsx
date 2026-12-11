@@ -1,29 +1,28 @@
-import React from "react";
 import { BsGithub } from "react-icons/bs";
-import { FaLinkedin } from "react-icons/fa";
-import { LiaHackerrank } from "react-icons/lia";
-import Link from "next/link";
+import { FaLinkedin, FaRegEnvelope } from "react-icons/fa";
 
-const SocialMedia = () => {
-  return (
-    <div className="app__social">
-      <div>
-        <Link href="https://github.com/anuragabcr">
-          <BsGithub />
-        </Link>
-      </div>
-      <div>
-        <Link href="https://www.linkedin.com/in/anuragabcr/">
-          <FaLinkedin />
-        </Link>
-      </div>
-      <div>
-        <Link href="https://www.hackerrank.com/anuragabcr?hr_r=1">
-          <LiaHackerrank />
-        </Link>
-      </div>
-    </div>
-  );
-};
+const SocialMedia = () => (
+  <div className="app__social" role="group" aria-label="Social links">
+    <a
+      href="https://github.com/anuragabcr"
+      aria-label="GitHub profile"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <BsGithub aria-hidden="true" />
+    </a>
+    <a
+      href="https://www.linkedin.com/in/anuragabcr/"
+      aria-label="LinkedIn profile"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <FaLinkedin aria-hidden="true" />
+    </a>
+    <a href="mailto:anuragabcr@gmail.com" aria-label="Email Anurag">
+      <FaRegEnvelope aria-hidden="true" />
+    </a>
+  </div>
+);
 
 export default SocialMedia;
