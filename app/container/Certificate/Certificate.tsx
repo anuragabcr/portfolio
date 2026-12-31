@@ -8,12 +8,20 @@ import "./Certificate.scss";
 
 const certifications = [
   {
+    issuer: "GitHub · Microsoft",
+    title: "GitHub Certified: Agentic AI Developer",
+    year: "2026",
+    initials: "GH",
+    href: "https://learn.microsoft.com/api/credentials/share/en-us/anuragabcr/B3A37632436468F1?sharingId=4F1F077A15DD078D",
+    linkLabel: "Verify certificate",
+  },
+  {
     issuer: "Microsoft",
     title: "GitHub Copilot Certification",
     year: "2026",
     initials: "MS",
-    href: "https://www.linkedin.com/feed/update/urn:li:activity:7452327160700297216/",
-    linkLabel: "View announcement",
+    href: "https://learn.microsoft.com/api/credentials/share/en-us/anuragabcr/3E77B7AAD73481B6?sharingId=4F1F077A15DD078D",
+    linkLabel: "Verify certificate",
   },
   {
     issuer: "Google · Coursera",
